@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speak Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* Reset (equivalent to the Tailwind base the Figma Make build used) */
+*,::before,::after{box-sizing:border-box;margin:0;padding:0;border:0 solid}
+:root{color-scheme:light}
+html{line-height:1.5;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{font-size:inherit;font-weight:inherit;margin:0}
+button{font:inherit;color:inherit;background:transparent;letter-spacing:inherit}
+svg{display:block;vertical-align:middle}
+sup{line-height:0;position:relative;vertical-align:baseline;top:-.5em}
+strong{font-weight:bolder}
+i{font-style:normal}
+
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{background:#fbfbf8;color:#25382e;font-family:'DM Sans',sans-serif;overflow-x:clip}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #81a68a;outline-offset:5px}
+h1,h2,h3{font-family:'Manrope',sans-serif}
+::selection{background:#dceab4}
+body.locked{overflow:hidden}
+
+.site-header{max-width:1440px;height:101px;margin:auto;padding:0 5.5%;display:flex;align-items:center;justify-content:space-between;gap:30px;border-bottom:1px solid #e5e7de;position:relative}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:27px;font-weight:750;letter-spacing:-1.2px;white-space:nowrap;font-family:'Manrope',sans-serif}
+.brand-period{color:#719568;margin-left:-9px}
+.brand-mark{width:31px;height:33px;background:#2e4939;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:3px;margin-right:1px}
+.brand-mark i{display:block;width:2px;height:9px;background:#e4edb9;border-radius:3px}
+.brand-mark i:nth-child(2){height:18px}.brand-mark i:nth-child(3){height:13px}.brand-mark i:nth-child(4){height:7px}
+.nav{display:flex;align-items:center;gap:29px;font-size:12px;font-weight:500;color:#546054}
+.nav a{transition:color .2s}.nav a:hover{color:#192a1d}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:16px;padding:15px 21px;border-radius:5px;background:#293f30;color:white;font-size:12px;font-weight:550;border:1px solid transparent;transition:background .2s,transform .2s}
+.button:hover{background:#415e46;transform:translateY(-2px)}.header-cta{font-size:11px;padding:12px 16px}.mobile-menu{display:none}
+.hero{max-width:1440px;margin:auto;display:grid;grid-template-columns:1.04fr 1fr;padding:57px 5.5% 60px;gap:5%;align-items:center}
+.eyebrow{font-size:9px;font-weight:650;letter-spacing:1.5px;display:flex;align-items:center;gap:8px}
+.tiny-dot{display:inline-block;flex-shrink:0;height:6px;width:6px;border-radius:50%;background:#7e986b}
+h1{margin-top:25px;font-size:clamp(42px,4.15vw,64px);line-height:1.13;letter-spacing:-2.8px;font-weight:600}
+h1>span{color:#78916b}
+.hero-copy>p{color:#73796f;line-height:1.8;font-size:14px;margin-top:24px}
+.hero-actions{display:flex;align-items:center;gap:22px;margin-top:29px}
+.text-button{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:550;background:transparent}
+.text-button:hover{color:#7b925c}.hero-note{display:flex;gap:9px;align-items:center;margin-top:20px;font-size:9px;color:#81877b}.hero-note svg{color:#718b5f}.hero-note>span{color:#a4ab9a}
+.hero-art{background:#eaf0e4;height:449px;position:relative;border-radius:7px;isolation:isolate;overflow:hidden}
+.art-grid{position:absolute;inset:0;z-index:-1;opacity:.45;background-image:radial-gradient(#b5c3ab .7px,transparent .7px);background-size:18px 18px;-webkit-mask-image:linear-gradient(transparent,black 35%,black 75%,transparent);mask-image:linear-gradient(transparent,black 35%,black 75%,transparent)}
+.art-label{position:absolute;top:26px;left:26px;display:flex;align-items:center;gap:8px;font-size:8px;letter-spacing:1.4px;color:#67775e}.art-label .tiny-dot{width:5px;height:5px}
+.art-path{position:absolute;width:100%;height:100%}
+.floating-note{background:#fffefa;box-shadow:0 5px 12px #34492e08;border:1px solid #e1e6d8;border-radius:6px;position:absolute;display:flex;align-items:center}
+.note-one{left:8%;top:83px;padding:15px 17px;gap:12px;font-size:11px;line-height:1.6;transform:rotate(-5deg);z-index:2;min-width:244px}
+.note-symbol{border:1px solid #bec6af;color:#8a9870;border-radius:50%;width:25px;height:25px;text-align:center;font-family:Georgia,serif;font-size:18px;flex-shrink:0;line-height:23px}.note-dot{background:#ccd7be;border:3px solid #eff2e9;height:12px;width:12px;border-radius:50%;margin-left:12px;align-self:flex-start;flex-shrink:0}
+.practice-card{position:absolute;width:283px;background:#fffefb;top:153px;left:27%;padding:22px 24px 16px;transform:rotate(3deg);border:1px solid #dde3d5;border-radius:8px;box-shadow:4px 12px 26px #36452f12}
+.practice-card-top{display:flex;align-items:center;gap:9px;font-size:6px;letter-spacing:1.2px;font-weight:600}.mini-icon{color:#60764d}.card-dots{margin-left:auto;color:#9ca791;font-size:11px;letter-spacing:1px}
+.practice-card h3{font-size:23px;letter-spacing:-.8px;line-height:1.3;font-weight:600;margin-top:16px}.practice-card p{font-size:10px;line-height:1.8;color:#828575;margin-top:11px}
+.practice-card button{display:flex;align-items:center;justify-content:space-between;background:#e6edcf;width:100%;padding:10px 12px;font-size:10px;margin-top:19px;border-radius:4px}.practice-card button:hover{background:#d8e3b7}.practice-card button span{display:flex}
+.card-progress{display:flex;gap:4px;margin-top:14px}.card-progress i{width:16px;height:3px;background:#e7e9df;border-radius:10px}.card-progress i:first-child{background:#789163}
+.note-two{left:8%;bottom:49px;transform:rotate(-4deg);padding:11px 15px;gap:9px;font-size:9px;z-index:3}.round-check{border-radius:50%;background:#e6edda;padding:3px;color:#6c8757}
+.art-star{position:absolute;color:#7d9369}.star-one{top:94px;right:44px;font-size:39px;font-family:Georgia,serif}.star-two{top:206px;left:36px;font-size:26px;font-weight:400}
+.art-bottom{position:absolute;left:25px;right:25px;bottom:17px;display:flex;justify-content:space-between;color:#7f8c74;font-size:6px;letter-spacing:1px}
+.why-strip{background:#f0f1e9;border-top:1px solid #e5e7dc;border-bottom:1px solid #e5e7dc;padding:31px max(5.5%,calc((100vw - 1282px)/2));display:flex;gap:45px;align-items:center}
+.stat{display:flex;align-items:center;gap:21px;padding-right:43px;border-right:1px solid #d5dacb}.stat strong{font-family:'Manrope',sans-serif;font-weight:500;font-size:54px;letter-spacing:-3px;line-height:1}.stat strong>span{font-size:31px}.stat p{font-size:10px;color:#6c7566;line-height:1.8}.stat sup{font-size:7px}.why-copy .eyebrow{font-size:7px;letter-spacing:1.1px;color:#6a775f}.why-copy h2{font-size:19px;font-weight:600;letter-spacing:-.6px;margin:6px 0}.why-copy p{color:#7e8276;font-size:10px;line-height:1.8}.strip-symbol{margin-left:auto;border:1px solid #d6ddca;width:63px;height:63px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#809368;transform:rotate(-10deg);flex-shrink:0}
+.section-wrap{max-width:1440px;padding:65px 5.5%;margin:auto}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:27px}.section-slash{font-size:14px;color:#8b9e79;margin-right:1px}.section-heading h2{font-size:28px;letter-spacing:-1px;font-weight:550;margin-top:10px}.section-heading>p{font-size:11px;color:#828579;line-height:1.8}
+.toolkit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.tool-card{border:1px solid #e1e5d7;border-radius:6px;padding:26px 28px 22px}.scenario-tool{background:#eef1e6}.pocket-tool{background:#f5f2e9;border-color:#e8e3d6}.tool-top{display:flex;align-items:center;justify-content:space-between}.tool-icon{background:#fffefa;border:1px solid #dfe4d7;width:46px;height:46px;border-radius:8px;display:grid;place-items:center;color:#6c815b}.pocket-tool .tool-icon{color:#938568;border-color:#e6dfcf}.tag{font-size:7px;color:#778069;letter-spacing:1px;border:1px solid #d6ddca;border-radius:4px;padding:5px 8px}.pocket-tool .tag{color:#94876d;border-color:#e4ddcc}
+.tool-card h3{font-size:21px;letter-spacing:-.65px;font-weight:550;margin-top:24px}.tool-card>p{font-size:12px;line-height:1.9;color:#7b8072;max-width:410px;margin-top:9px}.tool-bottom{border-top:1px solid #dce1d2;margin-top:25px;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.pocket-tool .tool-bottom{border-color:#e4dfd0}.link-button{display:flex;align-items:center;gap:17px;font-size:11px;font-weight:550}.link-button:hover{color:#7d9167}.tool-bottom>span{font-size:6px;letter-spacing:.5px;color:#8a9080;white-space:nowrap}.small-dot{margin:0 5px}
+.safety-note{display:flex;align-items:center;gap:8px;margin-top:18px;color:#8b9281}.safety-note p{font-size:10px}.safety-note>span{margin-left:auto;font-size:7px;letter-spacing:1px}
+.real-world{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:40px;border-top:1px solid #e5e7de;padding-top:48px;padding-bottom:48px}.real-world .eyebrow{font-size:7px;letter-spacing:1px}.real-world h2{font-size:29px;font-weight:550;line-height:1.3;letter-spacing:-1px;margin-top:14px}.real-world p{font-size:11px;color:#7e8277;line-height:1.9;margin-top:14px}.real-world article{border-left:1px solid #e1e4d8;padding-left:28px}.case-year{font-size:8px;color:#8e8a76;letter-spacing:1px}.real-world h3{font-size:16px;font-weight:600;margin-top:13px;letter-spacing:-.4px}.real-world article p{margin-top:10px}.case-label{display:block;margin-top:16px;font-size:9px;color:#9a8167}.case-label.positive{color:#7c9167}
+.how-section{border-top:1px solid #e5e7de}.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:38px;gap:32px}.step-number{font-size:11px;border:1px solid #d8dfcd;background:#f0f2e8;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:#6e815c}.rollout-step h3{font-size:16px;font-weight:600;margin-top:17px}.rollout-step p{font-size:11px;line-height:1.9;color:#7b8173;margin-top:8px;max-width:235px}.scope-note{font-size:10px;color:#8b9183;border-top:1px solid #e4e7dc;margin-top:32px;padding-top:20px}
+.about-section{background:#eaf0e3;display:grid;grid-template-columns:1fr .8fr;gap:15%}.about-section .eyebrow{font-size:8px;color:#76846a}.about-section h2{font-size:33px;letter-spacing:-1.3px;font-weight:550;line-height:1.3;margin-top:18px}.about-section .button{margin-top:25px}.about-copy{padding-top:9px}.about-copy h3{font-size:15px;font-weight:600}.about-copy>p{font-size:11px;color:#74806c;line-height:1.9;margin-top:13px}.about-copy p.team-label{font-size:7px;letter-spacing:1.6px;margin-top:24px}.about-copy p.team-names{color:#4e6147;font-size:11px;margin-top:7px}.team-names span{padding:0 8px;color:#9baa8c}
+.site-footer{max-width:1440px;padding:34px 5.5% 22px;margin:auto}.footer-top{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-top .brand{font-size:22px}.footer-top .brand-mark{width:26px;height:28px}.footer-top>span{font-size:10px;color:#858c7d}.footer-top>a:last-child{font-size:10px}.sources{display:flex;justify-content:space-between;gap:30px;border-top:1px solid #e6e9de;padding-top:20px;margin-top:27px;font-size:7px;color:#969c8e;line-height:1.8}.sources p{max-width:700px}.sources>span{white-space:nowrap}
+.modal-backdrop{position:fixed;inset:0;background:#1a2b26a6;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}.modal-backdrop[hidden]{display:none}.modal{position:relative;background:#fbfbf6;border-radius:12px;width:610px;max-height:90dvh;overflow-y:auto;padding:45px;outline:none;box-shadow:0 30px 100px #15231f40}.modal-close{position:absolute;top:18px;right:18px;padding:6px;border-radius:50%;background:#eef0e7}.modal h2{font-size:31px;line-height:1.25;letter-spacing:-1.1px;margin-top:20px;font-weight:600}.modal-intro{color:#75806d;font-size:13px;line-height:1.9;margin:17px 0 22px}.modal h3{font-size:14px;font-weight:600}.pocket-steps{margin:25px 0}.pocket-steps>div{display:flex;gap:16px;padding:17px 0;border-top:1px solid #e0e6d7}.pocket-steps>div>span{flex-shrink:0;border-radius:50%;background:#e8eddd;height:28px;width:28px;display:grid;place-items:center;font-size:12px}.pocket-steps p{color:#7a8372;font-size:12px;line-height:1.8;margin-top:6px}.disclaimer{font-size:9px;color:#959a8d;margin-top:15px;line-height:1.8}.scenario-progress{display:flex;gap:7px;margin:26px 0}.scenario-progress i{height:4px;flex:1;background:#e3e8d9;border-radius:4px}.scenario-progress .filled{background:#789165}.scene-label{font-size:8px;letter-spacing:1.2px;color:#8a977c}.choices{display:grid;gap:10px;margin-top:20px}.choices button{display:flex;align-items:center;text-align:left;gap:13px;padding:15px;border:1px solid #dfe5d5;border-radius:5px;font-size:12px;line-height:1.6;background:#f1f3ea}.choices button:hover{border-color:#93a77f;background:#e7edda}.choices button>span{display:grid;place-items:center;width:25px;height:25px;flex-shrink:0;background:#fffdf5;border-radius:3px;font-size:10px}.choices svg{margin-left:auto;flex-shrink:0}.reflection{display:flex;gap:14px;background:#eaf0df;padding:20px;border-radius:6px;color:#5c7051;font-size:12px;line-height:1.9;margin-bottom:25px}.reflection svg{flex-shrink:0}.completion-icon{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#e4edcf;color:#708958}.restart-button{display:block;font-size:11px;text-decoration:underline;margin-top:17px;color:#79866f}
+.copy-status{font-size:11px;color:#6c8757;margin-top:10px;min-height:1em}
+@media (min-width:1441px){.hero{gap:65px}.hero-art{height:480px}.practice-card{top:163px;width:310px}.note-two{bottom:59px}.art-label{font-size:9px}}
+@media (max-width:1100px){.nav{gap:18px;font-size:10px}.hero{gap:25px}.hero-art{height:425px}.hero-actions{gap:14px}.hero-actions .button{padding:14px;font-size:10px}.text-button{font-size:10px}.practice-card{left:20%;width:265px}.note-one{left:5%}.art-star.star-one{right:20px}.why-strip{gap:25px}.stat{padding-right:25px;gap:15px}.stat strong{font-size:46px}.strip-symbol{display:none}.tool-bottom{flex-wrap:wrap;gap:15px}.real-world{gap:22px}.real-world article{padding-left:20px}}
+@media (max-width:760px){.site-header{height:78px;padding:0 6%}.brand{font-size:25px}.header-cta{margin-left:auto;font-size:10px;padding:10px 12px;gap:9px}.mobile-menu{display:block}.site-header{gap:17px}.nav{display:none}.nav.open{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;align-items:stretch;background:#fbfbf8;z-index:20;padding:25px 7%;border-bottom:1px solid #dfe5d7;font-size:13px;gap:24px}.hero{padding:39px 6% 35px;grid-template-columns:1fr;gap:35px}.eyebrow{font-size:8px;letter-spacing:1.2px}h1{font-size:clamp(40px,8vw,60px);letter-spacing:-2px;margin-top:22px}.hero-copy>p{font-size:13px;margin-top:20px}.desktop-break{display:none}.hero-actions{gap:19px}.hero-actions .button{padding:15px 17px;font-size:11px}.hero-note{font-size:8px}.hero-art{height:403px}.practice-card{left:30%;top:139px;width:270px}.note-one{left:10%;top:64px}.note-two{bottom:37px;left:13%}.art-label{top:22px;left:22px;font-size:7px}.art-bottom{font-size:5px}.star-one{top:70px;right:40px}.why-strip{padding:30px 6%;flex-direction:column;align-items:stretch;gap:25px}.stat{border-right:0;border-bottom:1px solid #d6ddcb;padding:0 0 23px;gap:24px}.stat strong{font-size:57px}.stat p{font-size:11px}.why-copy .eyebrow{font-size:7px}.why-copy h2{font-size:22px;margin-top:9px}.why-copy p{font-size:11px}.section-wrap{padding:42px 6%}.section-heading{display:block}.section-heading h2{font-size:26px;letter-spacing:-.9px;line-height:1.35}.section-heading>p{margin-top:13px}.section-heading>p br{display:none}.toolkit-grid{grid-template-columns:1fr;gap:17px}.tool-card{padding:23px}.tool-card h3{font-size:21px}.tool-card>p{font-size:12px}.tool-bottom{flex-wrap:nowrap}.tool-bottom>span{font-size:5px}.link-button{font-size:10px;gap:8px}.safety-note{align-items:start}.safety-note svg{flex-shrink:0}.safety-note p{font-size:9px;line-height:1.7}.safety-note>span{display:none}.real-world{grid-template-columns:1fr;gap:28px}.real-world h2{font-size:30px}.real-world article{padding-left:20px}.real-world article p{max-width:450px;font-size:12px}.real-world>div>p{font-size:12px}.steps-grid{grid-template-columns:1fr 1fr;gap:30px 25px;margin-top:28px}.rollout-step p{font-size:11px}.scope-note{line-height:1.9}.about-section{grid-template-columns:1fr;gap:33px}.about-section h2{font-size:33px}.about-copy{border-top:1px solid #d6dfcc;padding-top:26px}.about-copy>p{font-size:12px}.site-footer{padding:30px 6% 20px}.footer-top{flex-wrap:wrap}.footer-top>span{order:3;width:100%;font-size:10px}.sources{flex-direction:column;gap:13px;font-size:8px}.modal-backdrop{padding:15px}.modal{padding:38px 24px 28px}.modal h2{font-size:28px}.modal .eyebrow{font-size:7px}.reflection{padding:16px}}
+@media (max-width:430px){.practice-card{left:19%;top:139px;width:255px}.note-one{left:6%;min-width:225px}.note-two{left:6%}.star-one{right:18px}.hero-actions{gap:14px}.text-button{gap:5px;font-size:9px}.hero-note{gap:7px;font-size:7px}.header-cta{padding:10px;font-size:9px}.brand{font-size:23px}.brand-mark{width:27px;height:29px}.site-header{gap:12px}.hero-art{height:405px}.tool-bottom{flex-wrap:wrap}.tool-bottom>span{font-size:6px}.hero-copy>.eyebrow{font-size:6.7px}.hero-actions .button{font-size:10px;padding:14px;gap:10px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a href="#" class="brand" aria-label="Speak Up home"><span class="brand-mark"><i></i><i></i><i></i><i></i></span>speak up<span class="brand-period">.</span></a>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="#why">Why speak up?</a>
+    <a href="#toolkit">The toolkit</a>
+    <a href="#how">How it works</a>
+    <a href="#about">About the project</a>
+  </nav>
+  <button class="button header-cta" data-act="scenario">Try the scenario <i data-icon="arrow" data-size="16"></i></button>
+  <button class="mobile-menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false"><i data-icon="menu"></i></button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="tiny-dot"></span> FOR THE NEXT GENERATION OF ENGINEERS</div>
+      <h1>Good engineers.<br>Hard questions.<br><span>A stronger voice.</span></h1>
+      <p>You might see the problem before anyone else.<br class="desktop-break"> Practice speaking up before it matters most.</p>
+      <div class="hero-actions"><button class="button primary" data-act="scenario">Practice speaking up <i data-icon="arrow" data-size="18"></i></button><button class="text-button" data-act="card"><i data-icon="card" data-size="18"></i> Get the pocket card</button></div>
+      <div class="hero-note"><i data-icon="check" data-size="15"></i> Free to use <span>·</span> Built for students <span>·</span> About 10 minutes</div>
+    </div>
+    <div class="hero-art" aria-label="Illustration of a safety concern becoming a conversation">
+      <div class="art-grid"></div>
+      <div class="art-label"><span class="tiny-dot"></span> YOUR VOICE IS PART OF THE SOLUTION</div>
+      <svg class="art-path" viewBox="0 0 560 480" fill="none"><path d="M110 160H67Q45 160 45 190v105q0 25 30 25h385q30 0 30 30v35" stroke="#9aa99a" stroke-dasharray="5 7" stroke-width="1.5"/><path d="m484 378 6 8 6-8" stroke="#9aa99a" stroke-width="1.5"/></svg>
+      <div class="floating-note note-one"><span class="note-symbol">!</span><span>“Something in this<br>data doesn’t add up.”</span><span class="note-dot"></span></div>
+      <div class="practice-card">
+        <div class="practice-card-top"><span class="mini-icon"><i data-icon="chat" data-size="19"></i></span><span>A MOMENT THAT MATTERS</span><span class="card-dots">•••</span></div>
+        <h3>What happens next<br>starts with you.</h3>
+        <p>A real-world dilemma. A safe place<br>to find your voice.</p>
+        <button data-act="scenario">Let’s talk about it <span><i data-icon="arrow" data-size="18"></i></span></button>
+        <div class="card-progress"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="floating-note note-two"><span class="round-check"><i data-icon="check" data-size="15"></i></span>Small conversation. Real impact.</div>
+      <span class="art-star star-one" aria-hidden="true"><svg width="37" height="37" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 2v36M2 20h36M7 7l26 26M7 33 33 7"/></svg></span><span class="art-star star-two" aria-hidden="true">+</span>
+      <div class="art-bottom"><span>NOTICE. QUESTION. SPEAK UP.</span><span>01 — YOUR FIRST STEP</span></div>
+    </div>
+  </section>
+
+  <section class="why-strip" id="why">
+    <div class="stat"><strong>46<span>%</span></strong><p>of employees who reported misconduct<br>said they experienced retaliation.<sup>1</sup></p></div>
+    <div class="why-copy"><span class="eyebrow">THE PROBLEM ISN’T KNOWING WHAT’S RIGHT.</span><h2>It’s knowing what to do next.</h2><p>Deadlines, hierarchy, and fear can make silence feel like the only option.<br>Speaking up is a skill. And skills get stronger with practice.</p></div>
+    <span class="strip-symbol"><i data-icon="chat" data-size="32"></i></span>
+  </section>
+
+  <section class="toolkit-section section-wrap" id="toolkit">
+    <div class="section-heading"><div><div class="eyebrow"><span class="section-slash">/</span> THE SPEAK UP TOOLKIT</div><h2>A little practice. A lot more prepared.</h2></div><p>Two simple tools to take with you<br>before your first internship or co-op.</p></div>
+    <div class="toolkit-grid">
+      <article class="tool-card scenario-tool">
+        <div class="tool-top"><span class="tool-icon"><i data-icon="chat" data-size="25"></i></span><span class="tag">01 / PRACTICE</span></div>
+        <h3>Your first ethical crossroads.</h3><p>Step into a junior engineer’s shoes in a Dieselgate-inspired scenario. Spot the issue, make a choice, and see what’s at stake.</p>
+        <div class="tool-bottom"><button class="link-button" data-act="scenario">Play the scenario <i data-icon="arrow" data-size="18"></i></button><span>~10 MIN <span class="small-dot">·</span> INTERACTIVE</span></div>
+      </article>
+      <article class="tool-card pocket-tool">
+        <div class="tool-top"><span class="tool-icon"><i data-icon="card" data-size="25"></i></span><span class="tag">02 / TAKE IT WITH YOU</span></div>
+        <h3>A plan for the hard conversation.</h3><p>What to document. Who to talk to. How to start. Keep a clear, practical escalation guide in your back pocket.</p>
+        <div class="tool-bottom"><button class="link-button" data-act="card">Open the pocket card <i data-icon="arrow" data-size="18"></i></button><span>QUICK GUIDE <span class="small-dot">·</span> DOWNLOADABLE</span></div>
+      </article>
+    </div>
+    <div class="safety-note"><i data-icon="shield" data-size="17"></i><p>No perfect answers required. Just a willingness to ask better questions.</p><span>PUBLIC SAFETY FIRST. ALWAYS.</span></div>
+  </section>
+
+  <section class="real-world section-wrap">
+    <div><div class="eyebrow"><span class="section-slash">/</span> REAL DECISIONS. REAL CONSEQUENCES.</div><h2>Silence has a cost.<br>So does courage.</h2><p>Engineering decisions reach far beyond the team.<br>They shape the lives of everyone who trusts our work.</p></div>
+    <article><span class="case-year">2015 / VOLKSWAGEN</span><h3>When people stayed silent.</h3><p>Emissions-cheating software reached about 11 million diesel cars. Volkswagen faced more than $30 billion in costs, and one engineer received a 40-month prison sentence.</p><span class="case-label">Short-term pressure. Long-term harm.</span></article>
+    <article><span class="case-year">1978 / CITICORP CENTER</span><h3>When someone spoke up.</h3><p>A student’s question led engineer William LeMessurier to report a wind vulnerability in his own tower. The building was reinforced before a major storm hit.</p><span class="case-label positive">One conversation can change the outcome.</span></article>
+  </section>
+
+  <section class="how-section section-wrap" id="how">
+    <div class="section-heading"><div><div class="eyebrow"><span class="section-slash">/</span> FROM CAMPUS TO YOUR FIRST DAY</div><h2>Small toolkit. Bigger conversation.</h2></div><p>Our proposed path to helping more<br>engineers find their voice.</p></div>
+    <div class="steps-grid" id="steps"></div>
+    <p class="scope-note">Our focus: helping one engineer feel more prepared—not claiming to change an entire company’s culture.</p>
+  </section>
+
+  <section class="about-section section-wrap" id="about"><div><div class="eyebrow">A STUDENT PROJECT. A SHARED RESPONSIBILITY.</div><h2>Speaking up is a skill.<br>Let’s start practicing.</h2><button class="button primary" data-act="scenario">Take the first step <i data-icon="arrow" data-size="18"></i></button></div><div class="about-copy"><h3>Built by students, for future engineers.</h3><p>This engineering ethics project explores how we can make it easier to raise a concern before people get hurt. Knowing the right thing isn’t always enough—people need practice, a clear path, and support.</p><p class="team-label">THE TEAM</p><p class="team-names">Davis Cutter <span>·</span> Natania Philippe<br>Alisha Chowdhury <span>·</span> Logan Doepker</p></div></section>
+</main>
+
+<footer class="site-footer"><div class="footer-top"><a href="#" class="brand"><span class="brand-mark"><i></i><i></i><i></i><i></i></span>speak up<span class="brand-period">.</span></a><span>Good engineering starts with a question.</span><a href="#toolkit">Back to the toolkit ↗</a></div><div class="sources"><p>1. Ethics &amp; Compliance Initiative, Global Business Ethics Survey (2023). Additional sources: U.S. Department of Justice (2017); IndustryWeek (2017); NSPE Code of Ethics, Fundamental Canon 1.</p><span>Educational prototype · Not legal advice</span></div></footer>
+
+<div class="modal-backdrop" id="backdrop" hidden>
+  <section class="modal" id="modal" role="dialog" aria-modal="true" tabindex="-1"></section>
+</div>
+
+<script>
+{
+const P = {
+  arrow:'<path d="M4 12h15M13 5l7 7-7 7"/>',
+  shield:'<path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z"/><path d="m8 12 3 3 5-6"/>',
+  chat:'<path d="M20 11a8 8 0 0 1-8 8H5l-3 2V11a9 9 0 0 1 18 0Z"/><path d="M7 9h8M7 13h5"/>',
+  card:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 16h4"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  check:'<path d="m5 12 4 4L19 6"/>',
+  copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>'
+};
+const icon = (n, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+const hydrate = root => root.querySelectorAll('i[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon, +(el.dataset.size || 20)); });
+
+const steps = [
+  ['Document the facts', 'Write down what you observed, when it happened, the data involved, and the potential safety impact. Separate facts from assumptions.'],
+  ['Start a conversation', 'Raise the concern with your supervisor when it is safe to do so. Try: “I noticed something in the data that could affect safety. Can we review it together?”'],
+  ['Escalate thoughtfully', 'If the concern is unresolved, use the next appropriate channel: a project lead, safety or compliance officer, or an ethics reporting line. Keep a factual record.'],
+  ['Find confidential advice', 'Ask your university ethics office, professional society, or a qualified legal adviser about your options. Confidentiality and reporting protections vary.']
+];
+const rollout = [
+  ['Partner', 'Connect with UF chapters of ASCE, ASME, IEEE, SWE, NSBE, and SHPE.'],
+  ['Pilot', 'Run a workshop and use before-and-after surveys to learn what works.'],
+  ['Embed', 'Bring the toolkit into career and co-op pre-internship orientation.'],
+  ['Share', 'Make the game and pocket card available to any engineering program.']
+];
+document.getElementById('steps').innerHTML = rollout.map(([t, p], i) => `<div class="rollout-step"><span class="step-number">0${i + 1}</span><h3>${t}</h3><p>${p}</p></div>`).join('');
+
+const backdrop = document.getElementById('backdrop');
+const modal = document.getElementById('modal');
+let stage = 0, choice = null, lastFocus = null;
+
+const closeBtn = `<button class="modal-close" data-act="close" aria-label="Close dialog">${icon('close')}</button>`;
+const cardText = 'SPEAK UP — ESCALATION POCKET CARD\n\n' + steps.map(([t, b], i) => `${i + 1}. ${t}\n${b}`).join('\n\n') + '\n\nPut public safety first. This educational guide is not legal advice.';
+
+function renderCard() {
+  modal.setAttribute('aria-label', 'Escalation pocket card');
+  modal.innerHTML = closeBtn + `<div class="eyebrow">02 / TAKE IT WITH YOU</div><h2>Your speak-up pocket card.</h2><p class="modal-intro">A practical starting point for a difficult moment.</p><div class="pocket-steps">${steps.map(([t, b], i) => `<div><span>${i + 1}</span><section><h3>${t}</h3><p>${b}</p></section></div>`).join('')}</div><button class="button primary" data-act="download">Download text guide ${icon('arrow', 18).replace(P.arrow, '<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>')}</button><p class="copy-status" id="copyStatus" role="status"></p><p class="disclaimer">Educational guidance, not legal advice. Seek qualified advice for your situation.</p>`;
+}
+
+const outcomes = [
+  ['Silence isn’t a neutral choice.', 'Avoiding the conversation may feel safer for your career today. But the discrepancy remains—and the public may bear the consequences. Seniority is not a substitute for checking the evidence.'],
+  ['Start with facts. Open a door.', 'Documenting the discrepancy creates a clear basis for a safety conversation. It doesn’t remove the career risk, but it gives the concern a chance to be addressed.'],
+  ['Urgency needs a thoughtful plan.', 'The public interest matters. But sharing internal data publicly without advice can create legal and confidentiality risks. Document the facts, consider safe reporting channels, and seek qualified confidential guidance.']
+];
+const firstChoices = ['Say nothing. The senior engineers probably know.', 'Document the discrepancy and ask for a review.', 'Post the internal data publicly right away.'];
+const choiceBtn = (letter, text, act, val) => `<button data-act="${act}" data-val="${val}"><span>${letter}</span>${text}${icon('arrow', 16)}</button>`;
+
+function renderScenario() {
+  modal.setAttribute('aria-label', 'Practice scenario');
+  const prog = `<div class="scenario-progress"><i class="filled"></i><i class="${stage > 0 ? 'filled' : ''}"></i><i class="${stage > 1 ? 'filled' : ''}"></i></div>`;
+  let body = '';
+  if (stage === 0) {
+    body = `<span class="scene-label">THE SITUATION</span><h2>The numbers don’t add up.</h2><p class="modal-intro">You’re a junior engineer at a car manufacturer. A vehicle passes its lab emissions test, but your road-test data tells a different story. Your manager says the launch can’t slip.</p><h3>What do you do first?</h3><div class="choices">${firstChoices.map((t, i) => choiceBtn(String.fromCharCode(65 + i), t, 'choose', i)).join('')}</div>`;
+  } else if (stage === 1) {
+    const [h, p] = outcomes[choice];
+    body = `<span class="scene-label">YOUR CHOICE HAS AN IMPACT</span><h2>${h}</h2><p class="modal-intro">${p}</p><div class="reflection">${icon('shield')}<p>Your manager dismisses the concern: “We’ve already approved this. Move on.” What now?</p></div><div class="choices">${choiceBtn('A', 'Keep a record and seek an appropriate escalation channel.', 'next', 0)}${choiceBtn('B', 'Pause and seek confidential advice about my options.', 'next', 1)}</div>`;
+  } else {
+    body = `<span class="completion-icon">${icon('check', 26)}</span><h2>You’ve started the conversation.</h2><p class="modal-intro">Both escalation and confidential advice can be constructive next steps. The right path depends on the urgency, the facts, and which channels are safe and available.</p><div class="reflection"><p><strong>Four ways to check your decision</strong><br>Consequences: Who could be harmed?<br>Duty: Am I putting public safety first?<br>Character: What would an honest engineer do?<br>Rights: Who needs accurate information?</p></div><p class="modal-intro">This is a short prototype of the proposed 10-minute branching game. Take a practical plan into your next hard conversation.</p><button class="button primary" data-act="card">Get the pocket card ${icon('arrow', 18)}</button><button class="restart-button" data-act="scenario">Try another choice</button>`;
+  }
+  modal.innerHTML = closeBtn + `<div class="eyebrow">01 / THE DIESELGATE SCENARIO</div>` + prog + body;
+}
+
+function open(kind) {
+  if (backdrop.hidden) lastFocus = document.activeElement;
+  if (kind === 'scenario') { stage = 0; choice = null; renderScenario(); } else renderCard();
+  backdrop.hidden = false;
+  document.body.classList.add('locked');
+  modal.scrollTop = 0;
+  modal.focus();
+}
+function close() {
+  backdrop.hidden = true;
+  document.body.classList.remove('locked');
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+let dl = null;
+if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { dl = d; }, () => {});
+async function download() {
+  const status = document.getElementById('copyStatus');
+  const say = m => { if (status) status.textContent = m; };
+  if (dl) {
+    try { await dl.save({ filename: 'speak-up-pocket-card.txt', data: cardText }); say('Guide saved.'); return; }
+    catch (e) { /* declined or unavailable: fall through to copy */ }
+  }
+  if (!window.claude) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([cardText], { type: 'text/plain' }));
+    a.download = 'speak-up-pocket-card.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    return;
+  }
+  try { await navigator.clipboard.writeText(cardText); say('Guide copied to your clipboard.'); }
+  catch (e) { say('Couldn’t save here. Select the steps above to copy them.'); }
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]');
+  if (!t) {
+    if (e.target === backdrop) close();
+    return;
+  }
+  const act = t.dataset.act;
+  if (act === 'scenario' || act === 'card') open(act);
+  else if (act === 'close') close();
+  else if (act === 'choose') { choice = +t.dataset.val; stage = 1; renderScenario(); modal.scrollTop = 0; modal.focus(); }
+  else if (act === 'next') { stage = 2; renderScenario(); modal.scrollTop = 0; modal.focus(); }
+  else if (act === 'download') download();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !backdrop.hidden) close(); });
+
+const nav = document.getElementById('nav');
+const menuBtn = document.getElementById('menuBtn');
+const setMenu = on => { nav.classList.toggle('open', on); menuBtn.setAttribute('aria-expanded', on); menuBtn.innerHTML = icon(on ? 'close' : 'menu'); };
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+hydrate(document);
+}
+</script>
+</body>
+</html>
